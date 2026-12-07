@@ -1,11 +1,6 @@
-# Nokia One / V2
-Unofficial academic smartphone concept. Four working browser modes: Life, Focus, Bharat, Trade. Light/dark/system themes, onboarding, local tasks, notes, timers, fictional sales, CRM, stock, voice input/output when browser supports them, image upload and live AI proposals with confirmation.
-
+# Nokia One V3
+Mobile-first unofficial academic concept; no left/right panels. One phone, four modes. Light/dark/system. Real local apps: tasks, journal, timer, flashcards, quiz, contacts, calculator, photo capture/gallery, simulated POS/CRM/loyalty, stock and sales. Browser microphone records up to 15s and sends audio to Gemini on stop. Browser speech recognition alternative. Native phone/SMS handoff requires confirmation. No real payment or device-wide blocking.
 ## Vercel
-Import this repository (not its ZIP). Framework preset Other; root ./; leave build/output overrides disabled. The actual api/assistant.js function is at repository root. No custom functions glob. Set GEMINI_API_KEY and GEMINI_MODEL (gemini-3.5-flash-lite); optional GEMINI_FALLBACK_MODEL (gemini-3.1-flash-lite), GROQ_API_KEY, GROQ_MODEL, DEMO_ACCESS_CODE. Use Production and Preview. Verify model IDs in AI Studio; quotas and API access can change. Redeploy after environment changes. Never commit secrets.
-
-## Test
-Open Preview, choose mode, switch theme, add task, start timer, record sale, verify updated sales, ask a novel question, attach a fictional bill, test mic and read aloud. Enter classroom code in Settings if configured. Local functions are not live LLM requests. Gemini fallback is sequential, not a global queue; simultaneous requests may hit quotas. Offline app shell works after caching; speech may require network. Use only fictional data; no real payments, calls or OS restrictions. Browser and live deployment testing required. Public demo should use access code; it is not a per-user rate limiter.
-
-## Presentation
-Choose experience and Presentation view. Reset demo via Settings. All data stored per browser. No actual Nokia affiliation.
+Other framework; root ./; no build/output overrides. Existing GEMINI_API_KEY, GEMINI_MODEL, optional GEMINI_FALLBACK_MODEL and DEMO_ACCESS_CODE. Groq text fallback only; audio uses Gemini. No keys in client. Audio/video/image permission required; use HTTPS. AI model IDs and media support must be tested on actual account. Free quotas are not guaranteed; no global request queue. Use only fictional records/images.
+## Acceptance
+Run npm run check. On mobile: open mode selector, toggle theme, tap AI orb and grant mic, tap again to send (or wait 15s), test text fallback, camera capture and gallery, task/flashcard/quiz creation, confirmed sale and stock reduction, CRM loyalty and credit, native dialler confirmation. Test Vercel preview before merge. Local data is per browser; V3 uses a new storage key and demo records. No native OS access.
