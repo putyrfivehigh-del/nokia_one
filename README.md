@@ -1,22 +1,11 @@
-# Nokia One — academic concept prototype
-Unofficial, fictional demonstration. No affiliation with Nokia. Vanilla web frontend and Vercel Node serverless function; no package installation required for the static interface. The simplified stack is deliberate.
+# Nokia One / V2
+Unofficial academic smartphone concept. Four working browser modes: Life, Focus, Bharat, Trade. Light/dark/system themes, onboarding, local tasks, notes, timers, fictional sales, CRM, stock, voice input/output when browser supports them, image upload and live AI proposals with confirmation.
 
-## Deploy
-1. Extract the ZIP. Upload the contents (including api/ and vercel.json) to a GitHub repository. Do not upload real keys.
-2. Import the repo on Vercel as Other/no framework. Keep the root at the folder containing index.html. No build command required; output directory should be the project root/default for Other.
-3. In Vercel project Settings > Environment Variables, configure GEMINI_API_KEY and optionally GROQ_API_KEY. Set GEMINI_MODEL and GROQ_MODEL to models available in your account if defaults are unavailable. Redeploy after changes.
-4. Strongly recommended: set DEMO_ACCESS_CODE to a private presentation code. Enter it in the app Settings on each demo device. This is a simple shared-secret gate, not full authentication or robust rate limiting. Do not expose an unrestricted paid API publicly. Use provider quota limits, and disable keys after the demonstration.
-5. Open deployed URL on a phone; use Chrome or another compatible browser. Allow microphone permission. Speech recognition and language voices vary by platform and may require internet. Typed input always works.
+## Vercel
+Import this repository (not its ZIP). Framework preset Other; root ./; leave build/output overrides disabled. The actual api/assistant.js function is at repository root. No custom functions glob. Set GEMINI_API_KEY and GEMINI_MODEL (gemini-3.5-flash-lite); optional GEMINI_FALLBACK_MODEL (gemini-3.1-flash-lite), GROQ_API_KEY, GROQ_MODEL, DEMO_ACCESS_CODE. Use Production and Preview. Verify model IDs in AI Studio; quotas and API access can change. Redeploy after environment changes. Never commit secrets.
 
-## Local preview
-Run `python -m http.server 8000` in this folder and open http://localhost:8000. This serves the local tools only. To test live serverless AI locally, use `npx vercel dev` with your own Vercel setup and environment variables. Never put keys in client JavaScript.
+## Test
+Open Preview, choose mode, switch theme, add task, start timer, record sale, verify updated sales, ask a novel question, attach a fictional bill, test mic and read aloud. Enter classroom code in Settings if configured. Local functions are not live LLM requests. Gemini fallback is sequential, not a global queue; simultaneous requests may hit quotas. Offline app shell works after caching; speech may require network. Use only fictional data; no real payments, calls or OS restrictions. Browser and live deployment testing required. Public demo should use access code; it is not a per-user rate limiter.
 
-## Live demonstration
-- Focus: Add task Revise organic chemistry; confirm; open Tasks. Ask for a 45-day revision plan (live AI if configured, labelled sample fallback otherwise). Start focus for 45 minutes; confirm and open Focus.
-- Life: Plan my day; confirm and open Tasks. Save notes and complete tasks.
-- Bharat: set Hindi voice language in Settings. Ask “ये बिजली का बिल समझाओ” for fictional sample; attach a fictional bill image and ask for explanation with Gemini configured. Read aloud. Use larger text.
-- Trade: ask “आज कितनी बिक्री हुई?” (₹2,650 initial demo total). Record sale 250 and confirm; ask again (₹2,900). Open CRM, draft reminder, inspect Stock and update quantities.
-- Reset demo data on desktop sidebar before presenting; on mobile use browser site-data clearing if necessary.
-
-## Implementation and limits
-Local tasks, notes, timer, sales ledger, CRM and stock persist via localStorage. AI uses structured JSON action proposals, validated server-side and confirmed client-side. Live AI is optional and untested without credentials. Browser microphone, camera upload, speech synthesis and PWA support require target-device testing. No real calls, payments, private messages, device-wide app blocking or system-level controls. No real customer data or bills; AI providers receive submitted context and images. Offline cache available after initial successful load where supported. No guarantee of provider free quotas. No backend database or multi-user synchronisation. Not production security.
+## Presentation
+Choose experience and Presentation view. Reset demo via Settings. All data stored per browser. No actual Nokia affiliation.
