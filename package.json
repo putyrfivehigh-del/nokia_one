@@ -1,0 +1,1 @@
+{"name":"nokia-one-concept","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"npx vercel dev"}}
